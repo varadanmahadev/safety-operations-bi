@@ -1,0 +1,7 @@
+model_version,language_group,checks,precision_pct,wrong_in_sample,auto_removals,estimated_wrong_removals
+v4.0,German and Polish,50,94.0,3,1181,71
+v4.1,German and Polish,29,69.0,9,598,186
+v4.2,German and Polish,25,100.0,0,483,0
+v4.0,Other languages,246,97.2,7,5266,150
+v4.1,Other languages,89,98.9,1,1784,20
+v4.2,Other languages,86,94.2,5,2193,127

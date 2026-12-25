@@ -1,0 +1,9 @@
+check_no,check_name,rows_found,action_taken
+1,Same case loaded more than once,1033,Kept the first copy
+2,Language typed inconsistently,900,Trimmed and matched to the standard name
+3,Policy missing,420,Kept and labelled Unknown
+4,Decided before it was created,282,"Traced to a one-hour clock error, see the next check"
+5,Human decisions logged one hour early,345,Added one hour for the affected days and teams
+6,"Still decided before created, after fixes",0,Must be zero
+7,Appeals with no matching removal,0,Must be zero
+8,Quality checks with no matching decision,0,Must be zero
