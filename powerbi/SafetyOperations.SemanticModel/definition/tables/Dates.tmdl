@@ -1,0 +1,53 @@
+table Dates
+	lineageTag: cc1e71b1-eee4-4b3d-b4f3-a928f6c15300
+
+	column Day
+		dataType: dateTime
+		isKey
+		formatString: d mmm
+		lineageTag: 2eae7425-cc5b-4dce-83e0-be95c46953a7
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Week
+		dataType: dateTime
+		formatString: d mmm
+		lineageTag: c5d61709-1575-4868-a4e4-45d2c08a31df
+		summarizeBy: none
+		sourceColumn: Week
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Model Version'
+		dataType: string
+		lineageTag: f00e0a2d-7824-460a-a5db-3a82d268220d
+		summarizeBy: none
+		sourceColumn: Model Version
+
+	column Month
+		dataType: string
+		lineageTag: ac17020a-6836-45af-800d-f0323d7b3f85
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month Order'
+
+	column 'Month Order'
+		dataType: int64
+		isHidden
+		lineageTag: fad88e06-9a2f-4e73-9543-8ccb1d16d2e5
+		summarizeBy: none
+		sourceColumn: Month Order
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("jdfNihNREAXgvU8xD3CVW1X3dym4GtBZCLpWp9HBMRkyycC8vW3HpHrR3edACCfwrU51H8iHb6/h6zD8Dh/398PjzZfh8Pyw342/dsdf5++bu8P9cHijUcvbOH4kzOJLehfD7Wk3hOJCoTAoEhQZigJFhaKFWVwUHQmJUAgUCoVBkaDwTse4KAoUFYoGRUdCIxQChXc6xkVhUCQoMhQFigpFg8I7HeOSsLgt6vzdd/H4GqoLhcKgSFBkKC6dTnFRVCgaFB2J67u/LgQKhcLCLC6KBEWGokBRoWhQdCTUOx3johAoFAqDIkGRoShQeKdjXBQNio6ERShkWzRfBxfvTz9Pz8fQ3ChhLs1PccUkwmTCFMJUwjTCdGyuezHFFSOEUcIYYRJhMmEKYbxnWXs2pBGmY6ORMEIYJYwRxnse44rJhCmEqYRphOnYWCSM92yyaLpvi5vPw9Nx+PN9OITuTDlmHEscyxwrHLtcZ4rrrHGsU+w6O4AJx5RjxrEUZnFksswyxwrHKscaxzrFNHLMr6CywZRjxrHEscyxwrHKMb+Ctg3WKWYRM4m+SM7ufhz3/5BEV0opo1Si1P8LnOOqKpSqlGqU6oy6DBFQQikNs7iqjFKJUplShVKVUo1S3r1M/5d1SWmklFBKKWWUSpTKlPLutayrSqlGqc4oi5QSrOS6TDP1af9y3i8RZ5cTTXGdGccSxzLHCscqxxrHepjFVXadKMCEY8ox41jiWOaYX0E2HiSpHGsc6xTTyDHhmHLMr6C2wRLHMscKxyrHGsf6JvsL", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Day", type date}, {"Week", type date}, {"Model Version", type text}, {"Month", type text}, {"Month Order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

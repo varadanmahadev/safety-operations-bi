@@ -1,0 +1,59 @@
+table Alerts
+	lineageTag: e5d5cfb5-1bf5-4e67-b567-14997049ccc0
+
+	column 'First Seen'
+		dataType: dateTime
+		formatString: d mmm
+		lineageTag: e41002ba-4068-4162-bdde-93c1f537f209
+		summarizeBy: none
+		sourceColumn: First Seen
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Alert
+		dataType: string
+		lineageTag: 8d0e7470-a0c2-4c64-a7e5-e78c4c403546
+		summarizeBy: none
+		sourceColumn: Alert
+
+	column Where
+		dataType: string
+		lineageTag: 315702b5-1ee7-4431-b7b1-adc4f6d90787
+		summarizeBy: none
+		sourceColumn: Where
+
+	column Seen
+		dataType: string
+		lineageTag: 38929d14-15aa-4ed4-b2d9-d1c5de5bbd05
+		summarizeBy: none
+		sourceColumn: Seen
+
+	column Usual
+		dataType: string
+		lineageTag: 2b312fae-8d59-4e88-b8eb-f61e828780ad
+		summarizeBy: none
+		sourceColumn: Usual
+
+	column 'Days Flagged'
+		dataType: int64
+		lineageTag: b73db589-ea3a-450d-b5bc-ee87f6dab062
+		summarizeBy: none
+		sourceColumn: Days Flagged
+
+	column Cause
+		dataType: string
+		lineageTag: c2a687bd-367f-481c-b963-f864ba91eda0
+		summarizeBy: none
+		sourceColumn: Cause
+
+	partition Alerts = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("jZBNS8NAEIbv/ooh4G0iyZI05ChqteDHIdqeRzNJFjebsrNb6b93rfWDYsHbMB/PPLxz7cRDw2zx3LDzuBrYMe4aTxLI4CVtBeaG+p5bvKAgfKIyNUuzOlUlPmziUXBWwGnRtsfkmt1IFuGGHImMbD2QbeE5GLONCwnmMywxx7upZQOODZMwbIqz/JObZ2nceCTXs4dRi8S3C09GR2ilTmGy4PXIWJc/tVLYeOo6kGFynvq9Yp6nmcLlZMLIIGv9ypg0a7JaBoTmhUbZqXWOQotwu1heJVhFtwxr/BjDG21+oYoDqy9UURyxmv1BUYeUfV5VeQSC95MfYnDQTcG2xznfGdX/A70D", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"First Seen", type date}, {"Alert", type text}, {"Where", type text}, {"Seen", type text}, {"Usual", type text}, {"Days Flagged", Int64.Type}, {"Cause", type text}}, "en-US")
+				in
+				    Typed
+

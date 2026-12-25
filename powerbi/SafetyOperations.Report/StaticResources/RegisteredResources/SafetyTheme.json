@@ -1,0 +1,16 @@
+{
+  "name": "SafetyTheme",
+  "dataColors": [
+    "#25f4ee",
+    "#fe2c55",
+    "#ffffff",
+    "#8a8a94",
+    "#7fdad7",
+    "#ff8aa1",
+    "#c4c4cc",
+    "#6e6e78"
+  ],
+  "background": "#1c1c20",
+  "foreground": "#ffffff",
+  "tableAccent": "#25f4ee"
+}

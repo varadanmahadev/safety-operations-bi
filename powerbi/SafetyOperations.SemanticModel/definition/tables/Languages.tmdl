@@ -1,0 +1,21 @@
+table Languages
+	lineageTag: f5204f22-8ffe-4c69-a926-07d7295c6743
+
+	column Language
+		dataType: string
+		isKey
+		lineageTag: 5d0d8e4c-6ecc-4fcf-b386-3167e15a40ba
+		summarizeBy: none
+		sourceColumn: Language
+
+	partition Languages = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("80nMSy9NTE/lcixKTMpM5nIpLUnO4HLNS8/JLM7gcitKzQNy3VOLchPzuDxLEnMygXRAPlgyuCAxD0QDAA==", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Language", type text}}, "en-US")
+				in
+				    Typed
+

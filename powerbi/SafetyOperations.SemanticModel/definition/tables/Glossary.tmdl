@@ -1,0 +1,32 @@
+table Glossary
+	lineageTag: 6f322d5b-40ba-4815-adef-db425b7fbbfa
+
+	column Metric
+		dataType: string
+		lineageTag: 43d242c5-a575-441b-80c6-2b605ca864b4
+		summarizeBy: none
+		sourceColumn: Metric
+
+	column Definition
+		dataType: string
+		lineageTag: f2881173-641d-4b13-a8f0-b15159871afa
+		summarizeBy: none
+		sourceColumn: Definition
+
+	column 'Watch out for'
+		dataType: string
+		lineageTag: 4e20fc17-dc53-4c43-997b-52b33625e29b
+		summarizeBy: none
+		sourceColumn: Watch out for
+
+	partition Glossary = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("XVPLbuMwDLz7KwgDi16EICn6A0W7QA/dTdFdYM+MRMdCZMkV5QT++yXlpEl78UMUyZnh8BeV7K15ps5HX3yK5h8W20OaCnQpNy/TgBEyHT2dGFKE4gcy7ddjR9Y7cuAjyxtKTz5DwbynYsD5Yw3uZsAQoP+SeeoT0/kq9MgwIjO5FWxHimCRqR6VLzXBpikWkNsBC61ageP3PTAdKfsywwP0BgZyfhpgc68/IZ3gXo7b5lmgstAEtHbKaGfzp8dMkLrKQkMMCB8TBi1le7IHyoD7TMLh5Eu/gp8oAtUIeKFA0rwsBHvpI/Tmm1q+ABeMjlXOlXmjNAa649tu0n7p42BIFUsR8qVHfZCcOQp33Lzlc4ppt12N4FTSgMVb0XNIRwysWUUgXUuaepMryWswK2ZR7p3QKUQlJm8W9Hnvo8xF5dcKC76OTk27FX3LlKPgHEWTjVmv1yL++6V31gHI9NQmOI6EodaVcpsHcDizueZ9IhYQr4RHmbNaTrEGnfc5o85L3fNJVTw0m/apOuNTnaWads5woHHho/VQO7JI9t2G1VrS+3cqN+MeCHnK1DyFast0MXH7VzW0MhyLWabk1aRVr4vLd9JMSgdivk4u+AOFGShnwdXlNCyS+rgXiSSAwDiIHQTHo1AQvbSymoqLF5BjYva7QM11G8zt5p0XxEpqNaBgiMJnlhW5rCQumlJ0anH9FFlXQggPUlKig3dRzWDgedoFvyx427wmdN/XvNoHc/ZHtdWNoFr2ekmEIxzUBNz7rm5rcPJUpnVdH3cyK9is1z9U8LjkfEw0EexzOnHzHw==", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Metric", type text}, {"Definition", type text}, {"Watch out for", type text}}, "en-US")
+				in
+				    Typed
+

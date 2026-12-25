@@ -1,0 +1,20 @@
+relationship cases_dates
+	fromColumn: Cases.Day
+	toColumn: Dates.Day
+
+relationship cases_languages
+	fromColumn: Cases.Language
+	toColumn: Languages.Language
+
+relationship cases_policies
+	fromColumn: Cases.Policy
+	toColumn: Policies.Policy
+
+relationship queue_dates
+	fromColumn: Queue.Day
+	toColumn: Dates.Day
+
+relationship queue_languages
+	fromColumn: Queue.Language
+	toColumn: Languages.Language
+

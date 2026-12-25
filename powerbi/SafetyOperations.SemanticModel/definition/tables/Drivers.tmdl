@@ -1,0 +1,33 @@
+table Drivers
+	lineageTag: fe222bb7-e244-4fe0-a2fb-5bc9f381f515
+
+	column Group
+		dataType: string
+		lineageTag: 5595ac4c-81c7-4482-b589-38fe8307f067
+		summarizeBy: none
+		sourceColumn: Group
+
+	column Added
+		dataType: double
+		lineageTag: 6bd82230-1a27-4a02-b73f-9fc40dc79bf0
+		summarizeBy: none
+		sourceColumn: Added
+
+	column Rank
+		dataType: int64
+		isHidden
+		lineageTag: 70ac0ba0-2b83-408c-8024-1ca7b6a7834f
+		summarizeBy: none
+		sourceColumn: Rank
+
+	partition Drivers = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("fc6xDsIwDATQPV8RZbYQaYGyMiBWBF9giEkrGqeKE6T+PWpYOjHf091dUiwTnJwjBzfktzIXSgEZdI8JRQJx1shOP8o4zgN7A83GNmCVucZxkP4P3G46aJS5T8gVyhODVPNKWNwC2j20azFh+AF8kyb26GkprtTCbkUT+TJiJqd9jE4WYY+wV+bM/vdLiGXIw4dqY8BcElXWwWHF/ty3B+hWk3MsudeCL8pzjVs4qi8=", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Group", type text}, {"Added", type number}, {"Rank", Int64.Type}}, "en-US")
+				in
+				    Typed
+

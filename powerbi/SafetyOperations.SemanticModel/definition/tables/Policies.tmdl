@@ -1,0 +1,21 @@
+table Policies
+	lineageTag: 27c41372-4a91-4b63-a965-4c497335e339
+
+	column Policy
+		dataType: string
+		isKey
+		lineageTag: 72c830af-106d-45e0-95ae-432776a6136d
+		summarizeBy: none
+		sourceColumn: Policy
+
+	partition Policies = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("JY0xDsIwEAT7e8U9hoISEVFQHvbiWLHPke8clN8TQrmj0eytlRx2uogm9DaMJXjesmcYXaWLWYU6i0Z+jVL2rOngDrYVCDPdkUY5duTUWjSaglQ79XeXEWmC2lHbcLIqPjpoWqX+HVnA0CQJvxt66KLto/Rsw2c2ecN3+gI=", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Policy", type text}}, "en-US")
+				in
+				    Typed
+

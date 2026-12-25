@@ -1,0 +1,171 @@
+table 'Key Measures'
+	lineageTag: e5546a07-3122-4739-9c2a-f7242cf5b15f
+
+	measure 'Total Cases' = SUM ( 'Cases'[Case Count] )
+		formatString: #,0
+		lineageTag: 0246cd28-47a6-4010-85bc-a817917f8203
+
+	measure Removals = SUM ( 'Cases'[Removed] )
+		formatString: #,0
+		lineageTag: 3230c7a3-74e8-4f6e-b025-37d69f9cf26a
+
+	measure 'Human Reviews' = CALCULATE ( [Total Cases], KEEPFILTERS ( 'Cases'[Route] = "Human review" ) )
+		formatString: #,0
+		lineageTag: 9ffa0c42-5ad5-4881-9edc-57fbc5b74e67
+
+	measure 'Automation %' = 1 - DIVIDE ( [Human Reviews], [Total Cases] )
+		formatString: 0.0%
+		lineageTag: 5d8b304a-b1d2-4670-a5c1-4c9e7136ef68
+
+	measure 'On-time %' = DIVIDE ( SUM ( 'Cases'[On Time] ), SUM ( 'Cases'[Timed] ) )
+		formatString: 0.0%
+		lineageTag: 2ba700cc-9941-4fc2-918b-60db4b33933d
+
+	measure 'Late Reviews' = SUM ( 'Cases'[Timed] ) - SUM ( 'Cases'[On Time] )
+		formatString: #,0
+		lineageTag: 8716d984-f329-415f-a1e8-8845662ba659
+
+	measure 'Accuracy %' = DIVIDE ( SUM ( 'Cases'[Weight Correct] ), SUM ( 'Cases'[Weight] ) )
+		formatString: 0.0%
+		lineageTag: f9210e03-45b7-4b53-933c-77aab5a2c324
+
+	measure 'Quality Checks' = SUM ( 'Cases'[Checks] )
+		formatString: #,0
+		lineageTag: 3141999b-3ddd-44e2-ae7d-d1f99fe3711b
+
+	measure 'Removal Precision %' = CALCULATE ( DIVIDE ( SUM ( 'Cases'[Correct] ), SUM ( 'Cases'[Checks] ) ), KEEPFILTERS ( 'Cases'[Route] = "Auto remove" ) )
+		formatString: 0.0%
+		lineageTag: 01e847f0-60f2-4eac-bb8b-5a2762de5613
+
+	measure 'Reviewer Accuracy %' = CALCULATE ( DIVIDE ( SUM ( 'Cases'[Correct] ), SUM ( 'Cases'[Checks] ) ), KEEPFILTERS ( 'Cases'[Route] = "Human review" ) )
+		formatString: 0.0%
+		lineageTag: ca3e4d25-7348-47c9-b9d2-a2b96fb26794
+
+	measure 'Overturned per 1,000' = 1000 * DIVIDE ( SUM ( 'Cases'[Settled Overturned] ), SUM ( 'Cases'[Settled Removed] ) )
+		formatString: 0.0
+		lineageTag: ba4ca2b5-2a89-4b52-8a13-7fab049dd1f7
+
+	measure Italian = CALCULATE ( SUM ( 'Queue'[Open Cases] ), KEEPFILTERS ( 'Languages'[Language] = "Italian" ) )
+		formatString: #,0
+		lineageTag: 9c36ad10-c128-4cda-b76f-ed711bb36fdf
+
+	measure Spanish = CALCULATE ( SUM ( 'Queue'[Open Cases] ), KEEPFILTERS ( 'Languages'[Language] = "Spanish" ) )
+		formatString: #,0
+		lineageTag: 1158ccdf-76ce-426b-82f6-393dbf6f7f90
+
+	measure 'Other languages' = CALCULATE ( SUM ( 'Queue'[Open Cases] ), KEEPFILTERS ( NOT 'Languages'[Language] IN { "Italian", "Spanish" } ) )
+		formatString: #,0
+		lineageTag: 0c18af94-f787-4b21-9722-4e3ad9f75150
+
+	measure Arrived = [Human Reviews]
+		formatString: #,0
+		lineageTag: 009a1e52-1738-48d3-87fa-d5cfd1ab976b
+
+	measure Capacity = SUM ( 'Queue'[Capacity] )
+		formatString: #,0
+		lineageTag: 565f3adf-65ae-4c37-8586-c0dc18be932e
+
+	measure 'Load %' = DIVIDE ( [Arrived], [Capacity] )
+		formatString: 0%
+		lineageTag: b71ad3b8-03d0-4c39-90a0-99a4b0e5e902
+
+	measure 'Added Overturns' = SUM ( 'Drivers'[Added] )
+		formatString: 0.0
+		lineageTag: e4e09616-b861-436b-8e35-06674a9c4236
+
+	measure 'German and Polish' = SUM ( 'Release'[Two] ) / 100
+		formatString: 0%
+		lineageTag: 57fcdb8f-47ca-4e0a-a5df-6f5944ed5e9e
+
+	measure 'Other six languages' = SUM ( 'Release'[Rest] ) / 100
+		formatString: 0%
+		lineageTag: 54045a36-c0bd-4ea1-a2c3-a5b4b1e80437
+
+	measure 'Affected group' = SUM ( 'Themes'[Problem] ) / 100
+		formatString: 0%
+		lineageTag: 6a19e1af-5b8b-44d3-8147-e606869644c1
+
+	measure 'All other appeals' = SUM ( 'Themes'[Rest] ) / 100
+		formatString: 0%
+		lineageTag: 36f98f23-d1bd-49f3-b8d3-83d6c983de49
+
+	measure 'Scam Cases' = CALCULATE ( [Total Cases], 'Languages'[Language] = "Spanish", 'Policies'[Policy] = "Scams and fraud", 'Cases'[Surface] = "LIVE" )
+		formatString: #,0
+		lineageTag: 3ceab426-48be-43de-b8a0-5c8fd7d528c7
+
+	measure 'Alerts Raised' = COUNTROWS ( 'Alerts' )
+		formatString: 0
+		lineageTag: 578f4892-a68a-4913-b4d3-c503e9311fb2
+
+	measure 'Alerts With a Cause' = CALCULATE ( [Alerts Raised], KEEPFILTERS ( 'Alerts'[Cause] <> "Nothing found" ) )
+		formatString: 0
+		lineageTag: 98669c5e-6faa-4234-ad67-66654ff73cd1
+
+	measure 'Riskiest first' = SUM ( 'Gains'[Found] ) / 100
+		formatString: 0%
+		lineageTag: ae3ece71-5375-4580-b6e8-c6c35f41e132
+
+	measure 'Picked at random' = SUM ( 'Gains'[Random] ) / 100
+		formatString: 0%
+		lineageTag: 325c8ca4-208c-415e-bdbe-2f9bf3982f52
+
+	measure 'Violations removed' = AVERAGE ( 'Thresholds'[Caught] ) / 100
+		formatString: 0%
+		lineageTag: d77b14c1-05c4-4869-8ef9-e8e57155a668
+
+	measure 'Sent to people' = AVERAGE ( 'Thresholds'[People] ) / 100
+		formatString: 0%
+		lineageTag: 7839bdc2-dc14-43f0-baac-e764fced94e1
+
+	measure Precision = AVERAGE ( 'Thresholds'[Precision] ) / 100
+		formatString: 0.0%
+		lineageTag: 69b595f1-57b9-479c-ac19-1da7a4f9eed6
+
+	measure 'Last 4 Weeks' = SWITCH ( SELECTEDVALUE ( 'Scorecard'[Order] ), 1, FORMAT ( CALCULATE ( [On-time %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ), "0.0%" ), 2, FORMAT ( CALCULATE ( [Accuracy %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ), "0.0%" ), 3, FORMAT ( CALCULATE ( [Removal Precision %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ), "0.0%" ), 4, FORMAT ( CALCULATE ( [Overturned per 1,000], 'Dates'[Week] >= DATE ( 2026, 10, 19 ), 'Dates'[Week] <= DATE ( 2026, 11, 9 ) ), "0.0" ), 5, FORMAT ( CALCULATE ( [Automation %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ), "0.0%" ) )
+		lineageTag: cddfabd8-d185-480b-a85d-b5ff9a6962d4
+
+	measure '4 Before That' = SWITCH ( SELECTEDVALUE ( 'Scorecard'[Order] ), 1, FORMAT ( CALCULATE ( [On-time %], 'Dates'[Week] >= DATE ( 2026, 10, 5 ), 'Dates'[Week] <= DATE ( 2026, 10, 26 ) ), "0.0%" ), 2, FORMAT ( CALCULATE ( [Accuracy %], 'Dates'[Week] >= DATE ( 2026, 10, 5 ), 'Dates'[Week] <= DATE ( 2026, 10, 26 ) ), "0.0%" ), 3, FORMAT ( CALCULATE ( [Removal Precision %], 'Dates'[Week] >= DATE ( 2026, 10, 5 ), 'Dates'[Week] <= DATE ( 2026, 10, 26 ) ), "0.0%" ), 4, FORMAT ( CALCULATE ( [Overturned per 1,000], 'Dates'[Week] >= DATE ( 2026, 9, 21 ), 'Dates'[Week] <= DATE ( 2026, 10, 12 ) ), "0.0" ), 5, FORMAT ( CALCULATE ( [Automation %], 'Dates'[Week] >= DATE ( 2026, 10, 5 ), 'Dates'[Week] <= DATE ( 2026, 10, 26 ) ), "0.0%" ) )
+		lineageTag: 51e397c9-6370-4c8a-b62e-90f64fccdb6c
+
+	measure Status = SWITCH ( SELECTEDVALUE ( 'Scorecard'[Order] ), 1, IF ( CALCULATE ( [On-time %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ) >= 0.95, "On target", IF ( CALCULATE ( [On-time %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ) >= 0.94, "Close", "Off target" ) ), 2, IF ( CALCULATE ( [Accuracy %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ) >= 0.95, "On target", IF ( CALCULATE ( [Accuracy %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ) >= 0.94, "Close", "Off target" ) ), 3, IF ( CALCULATE ( [Removal Precision %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ) >= 0.97, "On target", IF ( CALCULATE ( [Removal Precision %], 'Dates'[Week] >= DATE ( 2026, 11, 2 ) ) >= 0.958, "Close", "Off target" ) ), 4, IF ( CALCULATE ( [Overturned per 1,000], 'Dates'[Week] >= DATE ( 2026, 10, 19 ), 'Dates'[Week] <= DATE ( 2026, 11, 9 ) ) <= 12, "On target", IF ( CALCULATE ( [Overturned per 1,000], 'Dates'[Week] >= DATE ( 2026, 10, 19 ), 'Dates'[Week] <= DATE ( 2026, 11, 9 ) ) <= 13.5, "Close", "Off target" ) ), 5, "Tracked" )
+		lineageTag: 8b94ea5a-330d-4e49-b989-8f0b810bc86e
+
+	measure 'Status Colour' = SWITCH ( [Status], "Off target", "#fe2c55", "On target", "#25f4ee", "Close", "#ffffff", "#a8a8b0" )
+		isHidden
+		lineageTag: ed1b1f6c-37e6-442c-aa1c-0c3cf208bb4e
+
+	measure 'On-time Colour' = IF ( [On-time %] < 0.95, "#fe2c55", "#25f4ee" )
+		isHidden
+		lineageTag: 112a7c40-490a-4eb4-8365-434220fb9e05
+
+	measure 'Version Colour' = IF ( SELECTEDVALUE ( 'Dates'[Model Version] ) = "v4.1", "#fe2c55", "#6e6e78" )
+		isHidden
+		lineageTag: 62b8ea4c-3029-4451-a12b-6555dbe9d3e8
+
+	measure 'Driver Colour' = IF ( MAX ( 'Drivers'[Rank] ) <= 2, "#fe2c55", "#6e6e78" )
+		isHidden
+		lineageTag: 566b397d-b24f-4956-bce2-45beb46fe017
+
+	measure 'Cause Colour' = IF ( SELECTEDVALUE ( 'Alerts'[Cause] ) = "Nothing found", "#a8a8b0", "#25f4ee" )
+		isHidden
+		lineageTag: 1690fb45-a866-4826-810c-8369fb869483
+
+	measure 'Heat Colour' = SWITCH ( TRUE (), ISBLANK ( [Overturned per 1,000] ), "#1c1c20", [Overturned per 1,000] >= 30, "#fe2c55", [Overturned per 1,000] >= 20, "#a32440", [Overturned per 1,000] >= 14, "#5c2030", "#26262b" )
+		isHidden
+		lineageTag: 2dde5d20-435d-4e30-a56d-0e3319e61afe
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: a0d1e103-ce17-4759-ae1d-6c75d2352efd
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

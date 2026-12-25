@@ -1,0 +1,32 @@
+table Release
+	lineageTag: 614321c6-63aa-4b0c-81b1-32465b905689
+
+	column Version
+		dataType: string
+		lineageTag: a0055b1e-dc52-464e-b6f9-a676da8edbaf
+		summarizeBy: none
+		sourceColumn: Version
+
+	column Two
+		dataType: double
+		lineageTag: d9b79f61-3835-47a1-b00f-336e369d1e48
+		summarizeBy: none
+		sourceColumn: Two
+
+	column Rest
+		dataType: double
+		lineageTag: 0116da11-53e1-43ce-accb-0cd55f6f7ec9
+		summarizeBy: none
+		sourceColumn: Rest
+
+	partition Release = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("C0stKs7Mz9MJKc/XCUotLuEqM9Ez0LEEE+Z6RiCuoY6ZJYhroWcJ4hrpGBoYQNQYcQEA", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Version", type text}, {"Two", type number}, {"Rest", type number}}, "en-US")
+				in
+				    Typed
+

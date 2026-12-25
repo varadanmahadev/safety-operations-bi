@@ -1,0 +1,44 @@
+table Thresholds
+	lineageTag: f7f124c8-c5aa-4a27-9b42-0dfc1f0d78bf
+
+	column Policy
+		dataType: string
+		lineageTag: bc75fb3f-c998-480b-bd2b-2890fe371bf1
+		summarizeBy: none
+		sourceColumn: Policy
+
+	column Cut
+		dataType: int64
+		lineageTag: 2edb1fb8-3b09-46c3-81b0-18cba9e9a654
+		summarizeBy: none
+		sourceColumn: Cut
+
+	column Precision
+		dataType: double
+		lineageTag: a8520494-b9b3-4b24-a525-eb28e98e1bb7
+		summarizeBy: none
+		sourceColumn: Precision
+
+	column Caught
+		dataType: double
+		lineageTag: f0e4acd2-0436-4a57-b7ae-eaa116cdc52b
+		summarizeBy: none
+		sourceColumn: Caught
+
+	column People
+		dataType: double
+		lineageTag: b4f182a5-cf33-4507-80cb-ca08ee4fcbaa
+		summarizeBy: none
+		sourceColumn: People
+
+	partition Thresholds = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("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", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Policy", type text}, {"Cut", Int64.Type}, {"Precision", type number}, {"Caught", type number}, {"People", type number}}, "en-US")
+				in
+				    Typed
+

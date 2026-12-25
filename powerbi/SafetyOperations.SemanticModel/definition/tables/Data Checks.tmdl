@@ -1,0 +1,40 @@
+table 'Data Checks'
+	lineageTag: 3ea1a794-cc13-4fff-abf2-4d1000d4cedb
+
+	column No
+		dataType: int64
+		isHidden
+		lineageTag: bfffa0c5-dc38-4565-9064-10d21865a72e
+		summarizeBy: none
+		sourceColumn: No
+
+	column Check
+		dataType: string
+		lineageTag: 2bb6e8a1-4184-4877-be4c-4ee7eed61794
+		summarizeBy: none
+		sourceColumn: Check
+		sortByColumn: No
+
+	column 'Rows Found'
+		dataType: int64
+		lineageTag: 2e90763b-b6f7-463a-a692-2cc7ed381423
+		summarizeBy: none
+		sourceColumn: Rows Found
+
+	column 'What was done'
+		dataType: string
+		lineageTag: 00df2c16-25c5-4eef-9655-46cefda0c521
+		summarizeBy: none
+		sourceColumn: What was done
+
+	partition 'Data Checks' = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("bZBLT8MwEITv+RWrnhcp9AHlWIEQEg8BLeK8tbeJVccb2Q5t+PVsE1VCiJu165mdb14Eb2s2e3yXQ4J76YLFz5oyHCiBlcDFJa6pYTCUGLyQZQuNRIZcUwAJhvGynM3wkdusM4adiymDkbYvpvhEoeqo0t99q0IXjITkUuaQfY83ZYmb6JpGVxTUl7Kp9Z1lcEpZhxQtBA1QzPBVvDM9NC4lFyqcT8vx6knqacveq/Yj7IMcQjHHOzbulHbLu1NeNzKZyJTZ4nQ5xckmkhnvkaLwRS1dBOPF7IFjlIiQmIcsgY8KdWpqUizwoWsU3uqB5BRIe6kq9VELGCyYouLN5gtcWft7oUkGO9rt2GgMsNSnASAzNam4wsk6O+8H71/hz6lVmFlt3JHTBEt87rTrLcM3RymucdW2TD7BweUagoyFalcQuZEv8n8VS3zryLvcj2j/CM+Mf5U/", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"No", Int64.Type}, {"Check", type text}, {"Rows Found", Int64.Type}, {"What was done", type text}}, "en-US")
+				in
+				    Typed
+

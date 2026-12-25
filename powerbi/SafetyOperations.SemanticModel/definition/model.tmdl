@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Cases","Dates","Languages","Policies","Queue","Drivers","Release","Themes","Alerts","Gains","Thresholds","Data Checks","Scorecard","Glossary","Key Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Cases
+ref table Dates
+ref table Languages
+ref table Policies
+ref table Queue
+ref table Drivers
+ref table Release
+ref table Themes
+ref table Alerts
+ref table Gains
+ref table Thresholds
+ref table 'Data Checks'
+ref table Scorecard
+ref table Glossary
+ref table 'Key Measures'
+
+ref cultureInfo en-US
+

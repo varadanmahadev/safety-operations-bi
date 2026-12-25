@@ -1,0 +1,34 @@
+table Scorecard
+	lineageTag: 7e04ccea-b59e-4151-8860-4a604ac238a8
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 6be90820-cc6d-4089-9987-62707138f9c4
+		summarizeBy: none
+		sourceColumn: Order
+
+	column KPI
+		dataType: string
+		lineageTag: f04b58a1-bf0b-4726-b9b0-3ca2aff14243
+		summarizeBy: none
+		sourceColumn: KPI
+		sortByColumn: Order
+
+	column Target
+		dataType: string
+		lineageTag: d54fd4f1-3123-4b89-9cb6-d7d8397de962
+		summarizeBy: none
+		sourceColumn: Target
+
+	partition Scorecard = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("VY7NCoJAFIX3PsVFCAruQi0Jl0GLooUtfIHLzE2HRieuM4pv3xRUtD3nOz+1aBa8XM/YkLTskxxPoacBhCfD8whuAG96xqpcgRPonXBS4JGVGU30SKkgpBZY8xg58qw3f+wWD8G7aBgVO3s3kR3Bd+RhZmEQ03Yeq/0vsMO0nlh8kIE1PFggxyzLvuEU8+IF3zgWJOX7io4kfWbI2gWbeOoeVTfYJXkC", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Order", Int64.Type}, {"KPI", type text}, {"Target", type text}}, "en-US")
+				in
+				    Typed
+
