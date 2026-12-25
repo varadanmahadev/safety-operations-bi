@@ -1,0 +1,4 @@
+__pycache__/
+.pbi/
+.env
+.DS_Store
