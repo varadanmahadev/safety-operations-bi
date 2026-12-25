@@ -1,0 +1,7 @@
+first_alert,last_alert,days_flagged,alert,group,observed,expected,incident,days_to_detect
+2026-09-25,2026-09-25,1,Overturns rising,German / Harassment and bullying,16.0,4.75,1 Model release,11.0
+2026-10-16,2026-11-10,22,Target missed,Italian,72.0,95.0,2 Staff shortage,4.0
+2026-11-02,2026-11-10,9,Volume spike,Spanish / Scams and fraud / LIVE,75.0,9.5,3 Scam wave,0.0
+2026-11-04,2026-11-29,26,Target missed,Spanish,43.9,95.0,3 Scam wave,2.0
+2026-11-24,2026-11-25,2,Target missed,German,74.7,95.0,,
+2026-11-24,2026-11-25,2,Target missed,Italian,79.2,95.0,,
