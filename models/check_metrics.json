@@ -1,0 +1,20 @@
+{
+  "errors_found_at_10pct_todays_sampling": 0.1149079546650773,
+  "train_checks": 8574,
+  "test_checks": 4749,
+  "test_error_rate": 0.046426986963578866,
+  "models": {
+    "Gradient boosting": {
+      "auc": 0.7652544825241355,
+      "errors_found_at_10pct": 0.5023671376049758,
+      "errors_found_at_20pct": 0.5547764453013474,
+      "errors_found_at_30pct": 0.6458121572697008
+    },
+    "Logistic regression": {
+      "auc": 0.7468072249606723,
+      "errors_found_at_10pct": 0.4719100621480748,
+      "errors_found_at_20pct": 0.5233599844626136,
+      "errors_found_at_30pct": 0.5965095624103678
+    }
+  }
+}
